@@ -47,17 +47,13 @@ bd close <id>         # Complete work
 
 ## Session Completion
 
-**When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
-
-**MANDATORY WORKFLOW:**
+**When ending a work session**, complete the steps below.
 
 1. **File issues for remaining work** - Create issues for anything that needs follow-up
 2. **Run quality gates** (if code changed) - Tests, linters, builds
 3. **Update issue status** - Close finished work, update in-progress items
-4. **Verify** - All changes committed
-5. **Clean up** - Clear stashes
-6. **Hand off** - Provide context for next session
-
-**CRITICAL RULES:**
-- Work is NOT complete until changes committed
+4. **Land finished work by pull request** - Do the work on a branch and commit it there. After `/verify-branch` passes, push that branch and open a pull request. Jerry merges it. Ask Jerry before any other push, and never push to `main` without his permission.
+5. **Clean up** - Remove worktrees and branches whose work has landed. Keep the ones behind an open pull request.
+6. **Verify** - All changes are committed. Report anything that is not pushed.
+7. **Hand off** - Provide context for next session
 <!-- END BEADS INTEGRATION -->
